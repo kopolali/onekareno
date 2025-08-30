@@ -1,0 +1,694 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="تماس با الفاموبایل - خرید آسان و امن محصولات با کیفیت">
+    <meta name="keywords" content="تماس با ما, الفاموبایل, خرید موبایل, شماره تماس">
+    <meta name="author" content="الفاموبایل">
+    <link rel="stylesheet" href="{% static 'call.css' %}"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    
+    <title>تماس با ما</title>
+</head>
+<body>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;
+            text-align: right;
+        }
+        
+        .navbar {
+            background-color: #000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 100px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            color: #FFD700;
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .search-box {
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            padding-right: 40px;
+        }
+        
+        .search-box:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+        }
+        
+        .search-btn {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .search-btn:hover {
+            color: #FFD700;
+        }
+        
+        .btn-yellow {
+            background-color: #FFD700;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-yellow:hover {
+            background-color: #FFC000;
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            font-weight: 700;
+            color: #FFD700;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 11px;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+        
+        .account-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 240px;
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .account-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .account-header {
+            background-color: #FFD700;
+            padding: 16px;
+            text-align: center;
+            color: #000;
+        }
+        
+        .account-item {
+            padding: 12px 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .account-item:hover {
+            background-color: #f1f1f1;
+            color: #000;
+        }
+        
+        .account-item i {
+            margin-left: 10px;
+            color: #666;
+        }
+        
+        .account-divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 8px 0;
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        .mobile-menu.show {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }}
+:root {
+    --primary: #000000;
+    --secondary: #FFFFFF;
+    --accent: #FFD700;
+    --light-gray: #F5F5F5;
+    --dark-gray: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+    background-color: var(--secondary);
+    color: var(--primary);
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.contact-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    position: relative;
+    display: inline-block;
+}
+
+.contact-header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.contact-header p {
+    font-size: 1.1rem;
+    color: var(--dark-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+    margin-right: 30px;
+    margin-top: 100px;
+}
+
+.contact-info {
+    flex: 1 1 300px;
+    background-color: var(--light-gray);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.contact-info:hover {
+    transform: translateY(-5px);
+}
+
+.contact-info h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.contact-info h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent);
+}
+
+.info-box {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.info-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--primary);
+}
+
+.info-content p {
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+}
+
+.contact-form {
+    flex: 1 1 300px;
+    background-color: var(--secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.contact-form h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.contact-form h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark-gray);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--light-gray);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    background-color: var(--secondary);
+}
+
+textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: var(--primary);
+    color: var(--secondary);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+.submit-btn::after {
+    content: '\f1d8';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover::after {
+    right: 15px;
+    color: var(--primary);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 2rem;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.social-link:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* Modern Icons */
+.fa-location-dot { color: #EA4335; }
+.fa-phone { color: #34A853; }
+.fa-envelope { color: #4285F4; }
+.fa-clock { color: #FBBC05; }
+
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    
+    .contact-header h1 {
+        font-size: 2rem;
+    }
+    
+    .contact-header p {
+        font-size: 1rem;
+    }
+}
+    </style>
+    
+    <nav class="navbar flex items-center justify-between px-6 py-4 sticky top-0 z-50" style="background-color: #000;">
+        <div class="logo text-2xl">
+            <span class="text-yellow-400">آلفا</span>
+            <span class="text-white">موبایل</span>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+            <a href="{% url 'blog:home' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-home ml-2"></i>
+                <span>خانه</span>
+            </a>
+            <a href="{% url 'blog:viewCart' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-shopping-cart ml-2"></i>
+                <span>سبد خرید</span>
+            </a>
+            <a href="{% url 'blog:showProduc' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-store ml-2"></i>
+                <span>مرکز خرید</span>
+            </a>
+            <a href="{% url 'blog:chat' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-robot ml-2"></i>
+                <span>چت بات</span>
+            </a>
+            <a href="{% url 'blog:call' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-phone-alt ml-2"></i>
+                <span>تماس با ما</span>
+            </a>
+            <a href="{% url 'blog:about' %}" class="nav-item text-white hover:text-yellow-400">
+                <i class="fas fa-info-circle ml-2"></i>
+                <span>درباره ما</span>
+            </a>
+            
+            <div class="relative">
+                <div class="search">
+                <form action="{% url 'blog:searchView' %}" method="get" role="search" class="flex items-center">
+                    <input type="text" name="q" placeholder="جستجو..." id="search"
+                           class="bg-gray-800 text-white placeholder-gray-400 rounded-r-lg py-2 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-48 md:w-64 transition-all duration-300">
+                    <button type="submit" class="bg-yellow-500 text-black rounded-l-lg p-2 hover:bg-yellow-400 transition-colors duration-300 absolute left-0">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+        <a href="{% url 'blog:viewCart' %}">
+            <a href="{% url 'blog:recommended_products' %}">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="relative md:hidden">
+                        <button class="text-white hover:text-yellow-400 focus:outline-none" id="searchMobileBtn">
+                            <i class="fas fa-search text-xl"></i>
+                        </button>
+                    </div>
+    
+                    <div class="relative">
+                        <button class="text-white hover:text-yellow-400 focus:outline-none">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span class="cart-count">3</span>
+                        </button>
+                    </div>
+                </div>
+            </a>
+        
+        <a href="{% url 'blog:profile' %}">
+            <div class="relative">
+                <div class="user-avatar hover:bg-yellow-300" id="userAvatar">
+                    <span>P</span>
+                </div>
+            </div>
+        </a>
+        
+        <div class="account-divider my-2"></div>
+        <a href="{% url 'blog:login' %}" class="block py-2 px-4 hover:bg-gray-800 rounded text-white">
+            <i class="fas fa-user ml-2"></i>
+            <span>ورود/ثبت‌نام</span>
+        </a>
+    </nav>    
+    <div class="container">
+        <div class="contact-header">
+            <h1>تماس با ما</h1>
+            <p>ما همیشه آماده پاسخگویی به سوالات و پیشنهادات شما هستیم. لطفاً فرم زیر را پر کنید یا از طریق اطلاعات تماس با ما در ارتباط باشید.</p>
+        </div>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>اطلاعات تماس</h2>
+                
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>آدرس</h3>
+                        <p>تهران، خیابان آزادی، پلاک ۱۲۳</p>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>تلفن</h3>
+                        <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p>۰۹۱۲۳۴۵۶۷۸۹</p>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>ایمیل</h3>
+                        <p>info@example.com</p>
+                        <p>support@example.com</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>ساعات کاری</h3>
+                        <p>شنبه تا چهارشنبه: ۸ صبح تا ۵ عصر</p>
+                        <p>پنجشنبه: ۸ صبح تا ۱ ظهر</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h2>فرم تماس</h2>
+                {% load static %}
+                
+                {% block content %}
+                <div class="container my-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="mb-0">فرم تماس با ما</h3>
+                                </div>
+                                <div class="card-body">
+                                    {% if messages %}
+                                        {% for message in messages %}
+                                            <div class="alert alert-success">{{ message }}</div>
+                                        {% endfor %}
+                                    {% endif %}
+                                    
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                                            {{ form.name }}
+                                            {% if form.name.errors %}
+                                                <div class="text-danger">{{ form.name.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                                            {{ form.email }}
+                                            {% if form.email.errors %}
+                                                <div class="text-danger">{{ form.email.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                                            {{ form.phone }}
+                                            {% if form.phone.errors %}
+                                                <div class="text-danger">{{ form.phone.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+                                            {{ form.subject }}
+                                            {% if form.subject.errors %}
+                                                <div class="text-danger">{{ form.subject.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group mb-3">
+                                            <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                                            {{ form.message }}
+                                            {% if form.message.errors %}
+                                                <div class="text-danger">{{ form.message.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-primary">ارسال پیام</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+   
+
+
+    <div dir="rtl">
+        {% include 'footer.html' %}
+        </div>
+
+</body>
+</html>

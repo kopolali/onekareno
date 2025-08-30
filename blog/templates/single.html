@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{single.title}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+  
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap'); body { font-family: 'Vazirmatn', sans-serif; background-color: #f8f9fa; text-align: right; } .navbar { background-color: #000; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); height: 100px; margin-bottom: 20px; font-family: 'Vazirmatn', sans-serif !important; } .nav-item { position: relative; padding: 0.5rem 1rem; color: white; transition: all 0.3s ease; } .nav-item:hover { color: #FFD700; } .nav-item::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; right: 0; background-color: #FFD700; transition: width 0.3s ease; } .nav-item:hover::after { width: 100%; left: 0; } .btn-yellow { background-color: #FFD700; color: #000; transition: all 0.3s ease; } .btn-yellow:hover { background-color: #FFC000; transform: translateY(-2px); } .logo { font-weight: 700; color: #FFD700; } .cart-count { position: absolute; top: -8px; left: -8px; background-color: #FFD700; color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; } .user-avatar { width: 36px; height: 36px; border-radius: 50%; background-color: #FFD700; color: #000; display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; transition: all 0.3s ease; } .user-avatar:hover { transform: scale(1.1); } .account-dropdown { position: absolute; top: 60px; right: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); width: 240px; overflow: hidden; display: none; z-index: 1000; } .account-dropdown.show { display: block; animation: fadeIn 0.2s ease; } .account-header { background-color: #FFD700; padding: 16px; text-align: center; color: #000; } .account-item { padding: 12px 16px; color: #333; display: flex; align-items: center; transition: all 0.2s ease; } .account-item:hover { background-color: #f1f1f1; color: #000; } .account-item i { margin-left: 10px; color: #666; } .account-divider { height: 1px; background-color: #f8f7f5; margin: 8px 0; } .mobile-menu { display: none; } .mobile-menu.show { display: block; } @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } } #search { width: 200px; border-radius: 30px; } .search { border-radius: 30px; } /* Base Styles */ :root { --primary-yellow: #FFD700; --secondary-yellow: #FFF200; --white: #FFFFFF; --black: #000000; --light-gray: #F5F5F5; --dark-gray: #333333; --shadow: 0 4px 12px rgba(0, 0, 0, 0.1); --transition: all 0.3s ease; } body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--dark-gray); background-color: var(--white); margin: 0; padding: 0; } .container { max-width: 1200px; margin: 0 auto; padding: 2rem; } /* Product Details Section */ .product-details { display: flex; flex-wrap: wrap; gap: 3rem; margin-bottom: 4rem; background-color: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 2rem; position: relative; overflow: hidden; } .product-details::before { content: ''; position: absolute; top: 0; left: 0; width: 8px; height: 100%; background: linear-gradient(to bottom, var(--primary-yellow), var(--secondary-yellow)); } /* Product Gallery */ .product-gallery { flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; } .main-image { width: 400px; height: 400px; object-fit: contain; border: 1px solid var(--light-gray); border-radius: 8px; transition: var(--transition); box-shadow: var(--shadow); background-color: var(--white); } .main-image:hover { transform: scale(1.02); } .thumbnails { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; } .thumbnail { width: 80px; height: 80px; object-fit: cover; border: 1px solid var(--light-gray); border-radius: 4px; cursor: pointer; transition: var(--transition); } .thumbnail:hover { border-color: var(--primary-yellow); transform: translateY(-3px); } /* Product Info */ .product-info { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 1.5rem; } .product-info h1 { font-size: 2.2rem; margin: 0; color: var(--black); position: relative; padding-bottom: 0.5rem; } .product-info h1::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background-color: var(--primary-yellow); } .price { font-size: 1.8rem; font-weight: bold; color: var(--black); background-color: var(--primary-yellow); padding: 0.5rem 1rem; border-radius: 6px; display: inline-block; margin: 0; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); } .description { font-size: 1.1rem; line-height: 1.8; color: var(--dark-gray); margin: 0; } /* CTA Buttons */ .cta-button { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; } .buy-now-btn { background-color: var(--primary-yellow); color: var(--black); padding: 1rem 2rem; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; text-align: center; text-decoration: none; transition: var(--transition); box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3); } .buy-now-btn:hover { background-color: var(--secondary-yellow); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(255, 215, 0, 0.4); } .cta-button small { font-size: 0.9rem; color: var(--dark-gray); opacity: 0.8; } /* Social Sharing */ .social-sharing { display: flex; gap: 1rem; margin-top: 1rem; } .social-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-gray); color: var(--dark-gray); border: none; cursor: pointer; transition: var(--transition); font-size: 1.2rem; } .social-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); } .like-btn { background-color: #FF5252; color: white; } .share-btn { background-color: #4285F4; color: white; } .save-btn { background-color: var(--black); color: white; } /* Reviews Section */ .reviews-section { background-color: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 2rem; margin-top: 2rem; } .reviews-section h2 { font-size: 1.8rem; margin-top: 0; margin-bottom: 1.5rem; color: var(--black); position: relative; padding-bottom: 0.5rem; } .reviews-section h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background-color: var(--primary-yellow); } .review { background-color: var(--light-gray); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; } .review p { margin: 0.5rem 0; } .view-comments { display: inline-block; padding: 0.8rem 1.5rem; background-color: var(--black); color: var(--white); text-decoration: none; border-radius: 8px; font-weight: bold; transition: var(--transition); margin-top: 1rem; } .view-comments:hover { background-color: var(--dark-gray); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } /* Additional Product Actions */ .product-actions { display: flex; gap: 1rem; margin-top: 1.5rem; } .action-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.2rem; background-color: var(--light-gray); border: none; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; } .action-btn:hover { background-color: #e0e0e0; transform: translateY(-2px); } /* Responsive Design */ @media (max-width: 768px) { .product-details { flex-direction: column; padding: 1.5rem; } .main-image { width: 100%; height: auto; max-height: 400px; } .product-info h1 { font-size: 1.8rem; } .price { font-size: 1.5rem; } } /* Base Styles */ :root { --primary-yellow: #FFD700; --secondary-yellow: #FFF200; --white: #FFFFFF; --black: #000000; --light-gray: #F5F5F5; --dark-gray: #333333; --shadow: 0 4px 12px rgba(0, 0, 0, 0.1); --transition: all 0.3s ease; } body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--dark-gray); background-color: var(--white); margin: 0; padding: 0; } .container { max-width: 1200px; margin: 0 auto; padding: 2rem; } /* Product Details Section */ .product-details { display: flex; flex-wrap: wrap; gap: 3rem; margin-bottom: 4rem; background-color: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 2rem; position: relative; overflow: hidden; } .product-details::before { content: ''; position: absolute; top: 0; left: 0; width: 8px; height: 100%; background: linear-gradient(to bottom, var(--primary-yellow), var(--secondary-yellow)); } /* Product Gallery */ .product-gallery { flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; } .main-image { width: 400px; height: 400px; object-fit: contain; border: 1px solid var(--light-gray); border-radius: 8px; transition: var(--transition); box-shadow: var(--shadow); background-color: var(--white); } .main-image:hover { transform: scale(1.02); } .thumbnails { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; } .thumbnail { width: 80px; height: 80px; object-fit: cover; border: 1px solid var(--light-gray); border-radius: 4px; cursor: pointer; transition: var(--transition); } .thumbnail:hover { border-color: var(--primary-yellow); transform: translateY(-3px); } /* Product Info */ .product-info { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 1.5rem; } .product-info h1 { font-size: 2.2rem; margin: 0; color: var(--black); position: relative; padding-bottom: 0.5rem; } .product-info h1::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background-color: var(--primary-yellow); } .price { font-size: 1.8rem; font-weight: bold; color: var(--black); background-color: var(--primary-yellow); padding: 0.5rem 1rem; border-radius: 6px; display: inline-block; margin: 0; box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); } .description { font-size: 1.1rem; line-height: 1.8; color: var(--dark-gray); margin: 0; } /* CTA Buttons */ .cta-button { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; } .buy-now-btn { background-color: var(--primary-yellow); color: var(--black); padding: 1rem 2rem; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; text-align: center; text-decoration: none; transition: var(--transition); box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3); display: flex; align-items: center; justify-content: center; gap: 0.5rem; } .buy-now-btn:hover { background-color: var(--secondary-yellow); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(255, 215, 0, 0.4); } .cta-button small { font-size: 0.9rem; color: var(--dark-gray); opacity: 0.8; } /* Social Sharing */ .social-sharing { display: flex; gap: 1rem; margin-top: 1rem; } .social-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: var(--light-gray); color: var(--dark-gray); border: none; cursor: pointer; transition: var(--transition); font-size: 1rem; } .social-btn:hover { transform: translateY(-3px) scale(1.1); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); } .like-btn { background-color: #FF5252; color: white; } .share-btn { background-color: #4285F4; color: white; } .save-btn { background-color: var(--black); color: white; } .whatsapp-btn { background-color: #25D366; color: white; } /* Reviews Section */ .reviews-section { background-color: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 2rem; margin-top: 2rem; } .reviews-section h2 { font-size: 1.8rem; margin-top: 0; margin-bottom: 1.5rem; color: var(--black); position: relative; padding-bottom: 0.5rem; } .reviews-section h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background-color: var(--primary-yellow); } .review { background-color: var(--light-gray); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; position: relative; } .review::before { content: '"'; position: absolute; top: 10px; left: 15px; font-size: 3rem; color: rgba(0, 0, 0, 0.1); font-family: serif; } .review p { margin: 0.5rem 0; padding-left: 1.5rem; } .rating { color: var(--primary-yellow); margin-bottom: 0.5rem; } .view-comments { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background-color: var(--black); color: var(--white); text-decoration: none; border-radius: 8px; font-weight: bold; transition: var(--transition); margin-top: 1rem; } .view-comments:hover { background-color: var(--dark-gray); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } /* Additional Product Actions */ .product-actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; } .action-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.2rem; background-color: var(--light-gray); border: none; border-radius: 6px; cursor: pointer; transition: var(--transition); font-size: 0.95rem; } .action-btn:hover { background-color: #e0e0e0; transform: translateY(-2px); } /* Product Meta */ .product-meta { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.9rem; } .meta-item { display: flex; align-items: center; gap: 0.3rem; color: var(--dark-gray); } /* Responsive Design */ @media (max-width: 768px) { .product-details { flex-direction: column; padding: 1.5rem; } .main-image { width: 100%; height: auto; max-height: 400px; } .product-info h1 { font-size: 1.8rem; } .price { font-size: 1.5rem; } .product-actions { flex-direction: column; } } .description { transition: all 0.3s ease; } .description.highlight { background-color: rgba(255, 215, 0, 0.3); box-shadow: 0 0 0 2px var(--primary-yellow); padding: 1rem; border-radius: 8px; animation: pulse 2s infinite; } @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); } } .navbar { padding: 0 10px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; } /* بهینه‌سازی لوگو */ .logo { white-space: nowrap; margin-left: 5px; } /* بهینه‌سازی منوی اصلی */ .nav-main-menu { display: flex; align-items: center; gap: 8px; flex-grow: 1; justify-content: center; padding: 0 5px; overflow-x: auto; scrollbar-width: none; } .nav-main-menu::-webkit-scrollbar { display: none; } /* بهینه‌سازی آیتم‌های منو */ .nav-item { padding: 10px; white-space: nowrap; } .nav-item i { margin-left: 5px; } /* بهینه‌سازی جستجو */ .search { min-width: 140px; } #search { padding: 6px 10px; } .search button { padding: 6px; } /* بهینه‌سازی آیکون‌ها */ .cart-count { top: -5px; left: -5px; } /* مخفی کردن المان‌های غیرضروری */ .account-divider { display: none; } @media(max-width:300px){ .navbar { padding: 0 10px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; } /* بهینه‌سازی لوگو */ .logo { white-space: nowrap; margin-left: 5px; } /* بهینه‌سازی منوی اصلی */ .nav-main-menu { display: flex; align-items: center; gap: 8px; flex-grow: 1; justify-content: center; padding: 0 5px; overflow-x: auto; scrollbar-width: none; } .nav-main-menu::-webkit-scrollbar { display: none; } /* بهینه‌سازی آیتم‌های منو */ .nav-item { padding: 10px; white-space: nowrap; } .nav-item i { margin-left: 5px; } /* بهینه‌سازی جستجو */ .search { min-width: 140px; } #search { width: 140px; padding: 6px 10px; } .search button { padding: 6px; } /* بهینه‌سازی آیکون‌ها */ .cart-count { top: -5px; left: -5px; } /* مخفی کردن المان‌های غیرضروری */ .account-divider { display: none; } }
+    
+/* استایل‌های دسکتاپ */
+@media (min-width: 768px) {
+    .navbar {
+        flex-wrap: nowrap;
+        height: 80px;
+    }
+    
+    .mobile-menu-btn {
+        display: none;
+    }
+    
+    .nav-items {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        max-height: none;
+        width: auto;
+        order: 2;
+    }
+    
+    .nav-item {
+        padding: 0 1rem;
+        border-bottom: none;
+    }
+    
+    .nav-icons {
+        order: 3;
+        margin-right: auto;
+    }
+    
+    .logo {
+        order: 1;
+    }
+    
+    .search-mobile {
+        display: none !important;
+    }
+}
+
+/* استایل‌های موبایل */
+@media (max-width: 300px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-items {
+        display: none;
+    }
+    
+}
+  /* نمایش همه اجزا در موبایل */
+  .logo, .nav-icons, .menu-toggle {
+    display: flex;
+    z-index: 1001;
+  }
+
+
+  .comment-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.comment-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #FFD600;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.comment-input {
+    min-height: 100px;
+    border: 2px solid #FFD600;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+    transition: 0.3s;
+}
+
+.comment-input:focus {
+    border-color: #000;
+    box-shadow: 0 0 8px rgba(255, 214, 0, 0.8);
+}
+
+.comment-btn {
+    background: #000;
+    color: #FFD600;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.comment-btn:hover {
+    background: #FFD600;
+    color: #000;
+}
+
+    </style>
+</head>
+<body>
+    
+
+    
+    <nav class="navbar flex items-center justify-between px-6 py-4 sticky top-0 z-50" dir="rtl">
+        <!-- لوگو -->
+        <div class="logo text-2xl">
+            <span class="text-yellow-400">آلفا</span>
+            <span class="text-white">موبایل</span>
+        </div>
+
+        <!-- منوی اصلی -->
+        <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+            <a href="{% url 'blog:home' %}" class="nav-item">
+                <i class="fas fa-home ml-2"></i>
+                <span>خانه</span>
+            </a>
+            <a href="{% url 'blog:viewCart' %}" class="nav-item">
+                <i class="fas fa-shopping-cart ml-2"></i>
+                <span>سبد خرید</span>
+            </a>
+            <a href="{% url 'blog:showProduc' %}" class="nav-item">
+                <i class="fas fa-store ml-2"></i>
+                <span>مرکز خرید</span>
+            </a>
+            <a href="{% url 'blog:chat' %}" class="nav-item">
+                <i class="fas fa-robot ml-2"></i>
+                <span>چت بات</span>
+            </a>
+            <a href="{% url 'blog:call' %}" class="nav-item">
+                <i class="fas fa-phone-alt ml-2"></i>
+                <span>تماس با ما</span>
+            </a>
+            <a href="{% url 'blog:about' %}" class="nav-item">
+                <i class="fas fa-info-circle ml-2"></i>
+                <span>درباره ما</span>
+            </a>
+
+            <div class="relative">
+                <div class="search">
+                    <form action="{% url 'blog:searchView' %}" method="get" role="search" class="flex items-center">
+                        <input type="text" name="q" placeholder="جستجو..." id="search"
+                               class="bg-gray-800 text-white placeholder-gray-400 rounded-r-lg py-2 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-48 md:w-64 transition-all duration-300">
+                        <button type="submit" class="bg-yellow-500 text-black rounded-l-lg p-2 hover:bg-yellow-400 transition-colors duration-300 absolute left-0">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'blog:recommended_products' %}">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="relative md:hidden">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none" id="searchMobileBtn">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count">3</span>
+                    </button>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'blog:profile' %}">
+            <div class="relative">
+                <div class="user-avatar hover:bg-yellow-300" id="userAvatar">
+                    <span>P</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="account-divider my-2"></div>
+        <a href="{% url 'blog:login' %}" class="block py-2 px-4 hover:bg-gray-800 rounded" style="color: white;">
+            <i class="fas fa-user ml-2" style="color: white;"></i>
+            <span>ورود/ثبت‌نام</span>
+        </a>
+    </nav>
+    <div class="container">
+        <div class="product-details">
+            <!-- تصویر محصول -->
+            <div class="product-gallery">
+                <img src="{{ single.img.url }}" alt="{{ single.title }}" class="main-image"  loading="lazy" style="width: 400px;height: 400px;">
+               <!-- <div class="thumbnails">
+                    {% for image in img %}
+                    <img src="{{ image.image.url }}" alt="{{ single.title }}" class="thumbnail" width="80" height="80" loading="lazy">
+                    {% endfor %}
+                </div>-->
+            </div>
+    
+            <!-- اطلاعات محصول -->
+            <div class="product-info">
+                <h1>{{ single.title }}</h1>
+                <p class="price">{{ single.price }} تومان</p>
+                <p class="description"  id="description"></p>>{{ single.desc }}</p>
+                <!-- بخش لایک و اشتراک -->
+<!-- Add this near the CTA button in product-info -->
+<form action="{% url 'blog:likeView' single.id %}" method="post">
+    {% csrf_token %}
+<div class="social-sharing">
+    <button class="social-btn like-btn" title="افزودن به علاقه‌مندی‌ها">
+      <i class="fas fa-heart"></i>
+    </button>
+</form>
+
+    <button class="social-btn save-btn" title="ذخیره کردن" onclick="copyPageUrl()">
+      <i class="fas fa-bookmark"></i>
+    </button>
+  </div>
+
+  <!-- اقدامات اضافی محصول -->
+<div class="product-actions">
+    <button class="action-btn highlight-btn" data-target="description">
+        <i class="fas fa-truck"></i> اطلاعات ارسال
+      </button>
+      <button class="action-btn highlight-btn" data-target="description">
+        <i class="fas fa-exchange-alt"></i> مقایسه
+      </button>
+      <button class="action-btn highlight-btn" data-target="description">
+        <i class="fas fa-chart-bar"></i> مشخصات فنی
+      </button>
+    <a href="{% url 'blog:profile' %}"><button class="action-btn">
+      <i class="fas fa-gift"></i> هدیه
+    </button></a>
+  </div>
+    
+                <!-- دکمه خرید -->
+                <div class="cta-button">
+                    <a href="{% url 'blog:cart' single.id %}" class="buy-now-btn">همین حالا خرید کنید!</a>
+                    <small>ضمانت بازگشت وجه در 7 روز</small>
+                </div>
+            </div>
+        </div>
+    
+
+
+        <div class="comment-section">
+            <h2 class="comment-title">💬 نظرات کاربران</h2>
+        
+            <!-- فرم ارسال کامنت -->
+            <form method="post" action="{% url 'blog:comment' single.id %}" class="comment-form">
+                {% csrf_token %}
+                <textarea name="message" class="comment-input" placeholder="نظر خود را بنویسید..." required></textarea>
+                <button type="submit" class="comment-btn">ارسال نظر</button>
+            </form>
+        
+
+        
+
+
+
+        <!-- نظرات و امتیازات -->
+        <div class="reviews-section">
+            <h2>نظرات کاربران</h2>
+            <div class="review">
+                <p><strong>امتیاز: ⭐⭐⭐⭐</strong></p>
+                <p>محصول بسیار خوبی بود و کیفیت بالایی داشت.</p>
+            </div>
+            <a href="{% url 'blog:showComment' single.id %}" class="view-comments">مشاهده همه نظرات</a>
+        </div>
+    </div>
+    
+    
+    <div dir="rtl">
+      {% include 'footer.html' %}
+      </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+  const buttons = document.querySelectorAll('.highlight-btn');
+  const description = document.getElementById('description');
+  
+  buttons.forEach(button => {
+    button.addEventListener('click', function() {
+      description.classList.add('highlight');
+      
+      setTimeout(() => {
+        description.classList.remove('highlight');
+      }, 5000);
+    });
+  });
+});
+    </script>
+        <script>
+            function copyPageUrl() {
+                const currentUrl = window.location.href;
+        
+                navigator.clipboard.writeText(currentUrl)
+                    .then(() => {
+                        alert('Copied! ' + currentUrl);
+                    })
+                    .catch(err => {
+                        alert('Error ' + err);
+                    });
+            }
+        </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

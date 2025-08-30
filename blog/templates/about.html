@@ -1,0 +1,533 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>درباره ما | شرکت فناوری نوین</title>
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'about.css' %}"> 
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9; 
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .team-card:hover {
+            transform: scale(1.05);
+        }
+        .yellow-accent {
+            color: #FFD700;
+        }
+        .bg-yellow-accent {
+            background-color: #FFD700;
+        }
+        .border-yellow-accent {
+            border-color: #FFD700;
+        }
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            color: #FFD700;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #FFD700;
+            margin: 15px auto;
+        }
+
+        /* Navbar Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;   
+            text-align: right;
+        }
+
+        .navbar {
+            background-color: #000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #FFD700;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+ 
+
+        .btn-yellow {
+            background-color: #FFD700;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yellow:hover {
+            background-color: #FFC000;
+            transform: translateY(-2px);
+        }
+
+        .logo {
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .account-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 240px;
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+        }
+
+        .account-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .account-header {
+            background-color: #FFD700;
+            padding: 16px;
+            text-align: center;
+            color: #000;
+        }
+
+        .account-item {
+            padding: 12px 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .account-item:hover {
+            background-color: #f1f1f1;
+            color: #000;
+        }
+
+        .account-item i {
+            margin-left: 10px;
+            color: #666;
+        }
+
+        .account-divider {
+            height: 1px;
+            background-color: #f8f7f5;
+            margin: 8px 0;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #search{
+            width: 200px;
+            border-radius: 30px;
+        }
+        .search{
+            border-radius: 30px;
+        }
+
+
+
+
+
+
+        /* استایل‌های پایه نوبار */
+
+/* استایل‌های دسکتاپ */
+@media (min-width: 768px) {
+    .navbar {
+        flex-wrap: nowrap;
+        height: 80px;
+    }
+    
+    .mobile-menu-btn {
+        display: none;
+    }
+    
+    .nav-items {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        max-height: none;
+        width: auto;
+        order: 2;
+    }
+    
+    .nav-item {
+        padding: 0 1rem;
+        border-bottom: none;
+    }
+    
+    .nav-icons {
+        order: 3;
+        margin-right: auto;
+    }
+    
+    .logo {
+        order: 1;
+    }
+    
+    .search-mobile {
+        display: none !important;
+    }
+}
+
+/* استایل‌های موبایل */
+@media (max-width: 300px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-items {
+        display: none;
+    }
+    
+}
+  /* نمایش همه اجزا در موبایل */
+  .logo, .nav-icons, .menu-toggle {
+    display: flex;
+    z-index: 1001;
+  }
+
+
+    </style>
+</head>
+<body>
+
+    <!-- نوار ناوبری جدید -->
+    <nav class="navbar flex items-center justify-between px-6 py-4 sticky top-0 z-50">
+        <!-- لوگو -->
+
+        <div class="logo text-2xl" dir="rtl">
+            <span class="text-yellow-400">آلفا</span>
+            <span class="text-white">موبایل</span>
+        </div>
+        <!-- منوی اصلی -->
+        <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+            <a href="{% url 'blog:home' %}" class="nav-item">
+                <i class="fas fa-home ml-2"></i>
+                <span>خانه</span>
+            </a>
+            <a href="{% url 'blog:viewCart' %}" class="nav-item">
+                <i class="fas fa-shopping-cart ml-2"></i>
+                <span>سبد خرید</span>
+            </a>
+            <a href="{% url 'blog:showProduc' %}" class="nav-item">
+                <i class="fas fa-store ml-2"></i>
+                <span>مرکز خرید</span>
+            </a>
+            <a href="{% url 'blog:chat' %}" class="nav-item">
+                <i class="fas fa-robot ml-2"></i>
+                <span>چت بات</span>
+            </a>
+            <a href="{% url 'blog:call' %}" class="nav-item">
+                <i class="fas fa-phone-alt ml-2"></i>
+                <span>تماس با ما</span>
+            </a>
+            <a href="{% url 'blog:about' %}" class="nav-item">
+                <i class="fas fa-info-circle ml-2"></i>
+                <span>درباره ما</span>
+            </a>
+
+            <div class="relative">
+                <div class="search">
+                <form action="{% url 'blog:searchView' %}" method="get" role="search" class="flex items-center">
+                    <input type="text" name="q" placeholder="جستجو..." id="search"
+                           class="bg-gray-800 text-white placeholder-gray-400 rounded-r-lg py-2 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-48 md:w-64 transition-all duration-300">
+                    <button type="submit" class="bg-yellow-500 text-black rounded-l-lg p-2 hover:bg-yellow-400 transition-colors duration-300 absolute left-0">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <a href="{% url 'blog:recommended_products' %}">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="relative md:hidden">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none" id="searchMobileBtn">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count">3</span>
+                    </button>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'blog:profile' %}">
+            <div class="relative">
+                <div class="user-avatar hover:bg-yellow-300" id="userAvatar">
+                    <span>P</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="account-divider my-2"></div>
+        <a href="{% url 'blog:login' %}" class="block py-2 px-4 hover:bg-gray-800 rounded" style="color: white;">
+            <i class="fas fa-user ml-2" style="color: white;"></i>
+            <span>ورود/ثبت‌نام</span>
+        </a>
+        
+    </nav>
+
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold">درباره <span class="yellow-accent">ما</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600 mt-4">ما باور داریم که فناوری باید ساده، زیبا و قدرتمند باشد</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://images.pexels.com/photos/2451567/pexels-photo-2451567.jpeg"  alt="Team Collaboration" class="w-full max-w-md mx-auto">
+                </div>
+                <div class="md:w-1/2 md:pr-10 text-justify">
+                    <h3 class="text-2xl font-bold mb-6">داستان ما از کجا شروع شد؟</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">شرکت آلفا موبایل در سال ۱۳۹۵ با هدف ارائه راهکارهای نوین در حوزه فناوری اطلاعات تأسیس شد. ما همواره به دنبال ایجاد تحول دیجیتال در کسب‌وکارها بوده‌ایم و از همان ابتدا بر سه اصل کیفیت، نوآوری و رضایت مشتری تمرکز داشتیم.</p>
+                    <p class="text-gray-700 mb-8 leading-relaxed">امروز با تیمی متخصص از توسعه‌دهندگان، طراحان و تحلیلگران، پروژه‌های بزرگی را در سطح ملی و بین‌المللی به سرانجام رسانده‌ایم. ما به مشتریان خود کمک می‌کنیم تا با استفاده از فناوری‌های روز، به اهداف تجاری خود دست یابند.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-3xl yellow-accent font-bold mb-2">2000+</div>
+                            <div class="text-gray-600">فروش موفق</div>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-3xl yellow-accent font-bold mb-2">1000+</div>
+                            <div class="text-gray-600">مشتری ثابت</div>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg flex-1 min-w-[200px]">
+                            <div class="text-3xl yellow-accent font-bold mb-2">60+</div>
+                            <div class="text-gray-600">همکار متخصص</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ارزش‌ها و ماموریت -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold">ارزش‌های <span class="yellow-accent">ما</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600 mt-4">ما باورها و اصولی داریم که اساس کار ما را تشکیل می‌دهند</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-lightbulb text-2xl yellow-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">نوآوری</h3>
+                    <p class="text-gray-700 text-center">ما همواره به دنبال روش‌های جدید و خلاقانه برای حل چالش‌های پیچیده هستیم و مشتریان خود را با راهکارهای پیشرفته همراهی می‌کنیم.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-medal text-2xl yellow-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">کیفیت</h3>
+                    <p class="text-gray-700 text-center">در همه جنبه‌های کار، از طراحی تا پیاده‌سازی و پشتیبانی، استانداردهای کیفیت بالایی را رعایت می‌کنیم و رضایت مشتری اولویت اول ماست.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition duration-300">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-users text-2xl yellow-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center">تعهد</h3>
+                    <p class="text-gray-700 text-center">تعهد ما به مشتریان، همکاران و جامعه، محور اصلی تمام تصمیم‌گیری‌های تجاری ماست. ما مسئولیت اجتماعی خود را جدی می‌گیریم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش تیم -->
+    <section class="py-20 bg-white" id="team">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold">تیم <span class="yellow-accent">ما</span></h2>
+                <p class="max-w-2xl mx-auto text-gray-600 mt-4">با افراد خلاق و متخصص ما آشنا شوید</p>
+            </div>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- عضو تیم 1 -->
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/169573/pexels-photo-169573.jpeg"  alt="Team Member" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <div class="space-x-4 space-x-reverse">
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold">امیر محمد شورابی</h3>
+                        <p class="text-gray-600 yellow-accent font-medium">مدیرعامل</p>
+                        <p class="text-gray-500 text-sm mt-2">موسس و مدیرعامل شرکت با بیش از ۱۵ سال سابقه در مدیریت فناوری اطلاعات</p>
+                    </div>
+                </div>
+                <!-- عضو تیم 2 -->
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/89724/pexels-photo-89724.jpeg"  alt="Team Member" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <div class="space-x-4 space-x-reverse">
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold">محمد امین صمدی</h3>
+                        <p class="text-gray-600 yellow-accent font-medium">طراح ارشد</p>
+                        <p class="text-gray-500 text-sm mt-2">طراح ارشد با تخصص در طراحی تجربه کاربری و رابط کاربری</p>
+                    </div>
+                </div>
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg"  alt="Team Member" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <div class="space-x-4 space-x-reverse">
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold">محمد تقدیر</h3>
+                        <p class="text-gray-600 yellow-accent font-medium">توسعه‌دهنده ارشد</p>
+                        <p class="text-gray-500 text-sm mt-2">متخصص در توسعه اپلیکیشن‌های وب و موبایل با ۱۰ سال سابقه</p>
+                    </div>
+                </div>
+                <div class="team-card bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/4974920/pexels-photo-4974920.jpeg"  alt="Team Member" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 hover:opacity-100 transition duration-300 flex items-end p-4">
+                            <div class="space-x-4 space-x-reverse">
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-white hover:text-yellow-500"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold">امیر مهدی عین آبادی</h3>
+                        <p class="text-gray-600 yellow-accent font-medium">مدیر بازاریابی</p>
+                        <p class="text-gray-500 text-sm mt-2">مسئولیت برنامه‌ریزی، سازماندهی و نظارت بر فرآیندهای ارزیابی عملکرد را در یک سازمان، شرکت یا مؤسسه بر عهده دارد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <div dir="rtl">
+        {% include 'footer.html' %}
+        </div>
+
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>آلفا موبایل</title>
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+
+</head>
+<body>
+  <style>
+
+
+  </style>
+  
+  <nav class="navbar flex items-center justify-between px-6 py-4 sticky top-0 z-50" dir="rtl">
+    <!-- لوگو -->
+    <div class="logo text-2xl">
+        <span class="text-yellow-400">آلفا</span>
+        <span class="text-white">موبایل</span>
+    </div>
+
+    <!-- منوی اصلی -->
+    <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+        <a href="{% url 'blog:home' %}" class="nav-item">
+            <i class="fas fa-home ml-2"></i>
+            <span>خانه</span>
+        </a>
+        <a href="{% url 'blog:viewCart' %}" class="nav-item">
+            <i class="fas fa-shopping-cart ml-2"></i>
+            <span>سبد خرید</span>
+        </a>
+        <a href="{% url 'blog:showProduc' %}" class="nav-item">
+            <i class="fas fa-store ml-2"></i>
+            <span>مرکز خرید</span>
+        </a>
+        <a href="{% url 'blog:chat' %}" class="nav-item">
+            <i class="fas fa-robot ml-2"></i>
+            <span>چت بات</span>
+        </a>
+        <a href="{% url 'blog:call' %}" class="nav-item">
+            <i class="fas fa-phone-alt ml-2"></i>
+            <span>تماس با ما</span>
+        </a>
+        <a href="{% url 'blog:about' %}" class="nav-item">
+            <i class="fas fa-info-circle ml-2"></i>
+            <span>درباره ما</span>
+        </a>
+
+        <div class="relative">
+            <div class="search">
+                <form action="{% url 'blog:searchView' %}" method="get" role="search" class="flex items-center">
+                    <input type="text" name="q" placeholder="جستجو..." id="search"
+                           class="bg-gray-800 text-white placeholder-gray-400 rounded-r-lg py-2 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-48 md:w-64 transition-all duration-300">
+                    <button type="submit" class="bg-yellow-500 text-black rounded-l-lg p-2 hover:bg-yellow-400 transition-colors duration-300 absolute left-0">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <a href="{% url 'blog:recommended_products' %}">
+        <div class="flex items-center space-x-4 space-x-reverse">
+            <div class="relative md:hidden">
+                <button class="text-white hover:text-yellow-400 focus:outline-none" id="searchMobileBtn">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+            </div>
+
+            <div class="relative">
+                <button class="text-white hover:text-yellow-400 focus:outline-none">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </div>
+    </a>
+
+    <a href="{% url 'blog:profile' %}">
+        <div class="relative">
+            <div class="user-avatar hover:bg-yellow-300" id="userAvatar">
+                <span>P</span>
+            </div>
+        </div>
+    </a>
+
+    <div class="account-divider my-2"></div>
+    <a href="{% url 'blog:login' %}" class="block py-2 px-4 hover:bg-gray-800 rounded" style="color: white;">
+        <i class="fas fa-user ml-2" style="color: white;"></i>
+        <span>ورود/ثبت‌نام</span>
+    </a>
+    </nav>
+
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="https://4kwallpapers.com/images/walls/thumbs_3t/22840.jpg" alt="تصویر 1" loading="eager">
+
+                </div>
+                <div class="slide">
+                    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/22843.jpg" alt="تصویر 2" loading="eager">
+
+                </div>
+                <div class="slide">
+                    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/22841.jpg" alt="تصویر 3" loading="eager">
+                    <div class="slide-content">
+                      
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-nav">
+                <button class="slider-btn prev-btn">&#10094;</button>
+                <button class="slider-btn next-btn">&#10095;</button>
+            </div>
+        </div>
+        
+        <div class="dots-container">
+            <div class="dot active" data-slide="0"></div>
+            <div class="dot" data-slide="1"></div>
+            <div class="dot" data-slide="2"></div>
+        </div>
+    
+        <script src="script.js"></script>
+
+<h6 style="text-align: center; margin-top: 30px; font-size: larger;" ></h6>      
+     
+    <!-- Product Cards -->
+    <div class="products-container-five" data-aos="fade-up">
+        {% for products in product %}
+        <div class="product-card-five">
+            <div class="product-img-container-five">
+                <a href="{% url 'blog:singleProduct' products.slug %}" class="product-link-five">
+                <img src="{{ products.img.url }}" class="product-img-five" alt="{{ products.title }}">
+            
+                <div class="product-overlay-five">
+                    <h4 class="overlay-title-five">{{ products.title }}</h4>
+                    <p class="overlay-price-five">{{ products.price }} تومان</p>
+                </div>
+            </div>
+            <div class="product-info-five">
+                    <h3 class="product-title-five">{{ products.title }}</h3>
+                    <p class="product-desc-five">{{ products.desc }}</p>
+                    <div class="product-footer-five">
+                        <span class="read-more-five">جزئیات بیشتر</span>
+                        <div class="arrow-icon-five">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- Footer -->
+    
+
+    <!-- Scroll Button -->
+    
+
+    <!-- AOS Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+        });
+    </script>
+    <script>
+      // Hide loader after page is fully loaded
+      window.onload = function() {
+          const loader = document.getElementById('loader');
+          setTimeout(() => {
+              loader.style.display = 'none';
+          }, 1000); // Loader will disappear after 1 second
+      };
+  </script>
+  
+  <div dir="rtl">
+    {% include 'footer.html' %}
+    </div>
+<script>
+    const slider = document.getElementById('autoSlider');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('sliderDots');
+
+    let counter = 0;
+    const totalSlides = slides.length;
+
+    // Create pagination dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('span');
+        dot.classList.add('slider-dot');
+        if (i === counter) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+    }
+
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function nextSlide() {
+        counter = (counter + 1) % totalSlides;
+        updateSlider();
+    }
+
+    function goToSlide(index) {
+        counter = index;
+        updateSlider();
+    }
+
+    function updateSlider() {
+        slider.style.transform = `translateX(-${counter * 100}%)`;
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === counter);
+        });
+    }
+
+    // Auto slide every 3 seconds
+    setInterval(nextSlide, 3000);
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.querySelector('.slider');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    
+    let currentSlide = 0;
+    const slideCount = slides.length;
+    let slideInterval;
+    
+    function setSlideWidth() {
+        const slideWidth = document.querySelector('.slider-container').offsetWidth;
+        slides.forEach(slide => {
+            slide.style.width = `${slideWidth}px`;
+        });
+    }
+    
+    function goToSlide(n) {
+        currentSlide = (n + slideCount) % slideCount;
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        updateDots();
+    }
+    
+    function updateDots() {
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+    }
+    
+    function nextSlide() {
+        goToSlide(currentSlide + 1);
+    }
+    
+    function prevSlide() {
+        goToSlide(currentSlide - 1);
+    }
+    
+    function startSlider() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+    
+    function stopSlider() {
+        clearInterval(slideInterval);
+    }
+    
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        stopSlider();
+        startSlider();
+    });
+    
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        stopSlider();
+        startSlider();
+    });
+    
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const slideIndex = parseInt(dot.getAttribute('data-slide'));
+            goToSlide(slideIndex);
+            stopSlider();
+            startSlider();
+        });
+    });
+    
+    slider.addEventListener('mouseenter', stopSlider);
+    slider.addEventListener('mouseleave', startSlider);
+    
+    setSlideWidth();
+    startSlider();
+    
+    window.addEventListener('resize', setSlideWidth);
+});
+</script>
+</body>
+</html>

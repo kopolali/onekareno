@@ -1,0 +1,217 @@
+<footer class="software-footer" style="background-color: #000000; color: #ffffff; padding: 50px 0 30px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; border-top: 3px solid #ffeb3b;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      
+      <!-- ردیف اول: لوگو و اطلاعات تماس -->
+      <div class="footer-top" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid #ffeb3b33;">
+        <div class="logo-section" style="display: flex; align-items: center; gap: 15px;">
+          <div class="logo-icon" style="background: #ffeb3b; color: #000000; width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="logo-text" style="font-size: 28px; font-weight: 700;">
+            <span style="color: #ffeb3b;">ALFA</span>MOBILE
+          </div>
+        </div>
+        
+        <div class="contact-info" style="display: flex; gap: 30px; flex-wrap: wrap; background-color: #000000;" >
+          <div class="contact-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="icon" style="background: #ffeb3b33; color: #ffeb3b; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: #a1a1a1;">پشتیبانی فنی</div>
+              <div style="font-weight: 600; color: #ffeb3b;">021-12345678</div>
+            </div>
+          </div>
+          
+          <div class="contact-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="icon" style="background: #ffeb3b33; color: #ffeb3b; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-key"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: #a1a1a1;">فعال‌سازی لایسنس</div>
+              <div style="font-weight: 600; color: #ffeb3b;">license@softgold.ir</div>
+            </div>
+          </div>
+          
+          <div class="contact-item" style="display: flex; align-items: center; gap: 10px;">
+            <div class="icon" style="background: #ffeb3b33; color: #ffeb3b; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-cloud-download-alt"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: #a1a1a1;">آخرین نسخه</div>
+              <div style="font-weight: 600; color: #ffeb3b;">v3.2.1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ردیف دوم: لینک‌های مفید -->
+      <div class="footer-middle" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px;">
+        <!-- ستون 1 -->
+        <div class="footer-column">
+          <h3 style="color: #ffeb3b; font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+            <i class="fas fa-laptop-code" style="margin-left: 10px;"></i>
+            محصولات
+            <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #ffeb3b;"></span>
+          </h3>
+          <ul style="list-style: none; padding: 0; line-height: 2.3;">
+            <li><a href="{% url 'blog:login' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">ورود</a></li>
+            <li><a href="{% url 'blog:signup' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">ثبت نام </a></li>
+            <li><a href="{% url 'blog:changePassword' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">تغییر رمز عبور</a></li>
+            <li><a href="{% url 'blog:home' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;"> صفحه اصلی </a></li>
+            <li><a href="{% url 'blog:showProduc' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">مرکز خرید</a></li>
+          </ul>
+        </div>
+        
+        <!-- ستون 2 -->
+        <div class="footer-column">
+          <h3 style="color: #ffeb3b; font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+            <i class="fas fa-users" style="margin-left: 10px;"></i>
+            مشتریان
+            <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #ffeb3b;"></span>
+          </h3>
+          <ul style="list-style: none; padding: 0; line-height: 2.3;">
+            <li><a href="{% url 'blog:profile' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">حساب کاربری</a></li>
+            <li><a href="{% url 'blog:viewCart' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">سبد خرید</a></li>
+            <li><a href="{% url 'blog:chat' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">چت بات</a></li>
+            <li><a href="{% url 'blog:logout' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">خروج </a></li>
+            <li><a href="{% url 'blog:showProduc' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;"> محصول</a></li>
+          </ul>
+        </div>
+        
+        <!-- ستون 3 -->
+        <div class="footer-column">
+          <h3 style="color: #ffeb3b; font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+            <i class="fas fa-info-circle" style="margin-left: 10px;"></i>
+            شرکت
+            <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #ffeb3b;"></span>
+          </h3>
+          <ul style="list-style: none; padding: 0; line-height: 2.3;">
+            <li><a href="{% url 'blog:about' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">درباره ما</a></li>
+            <li><a href="{% url 'blog:about' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">تیم توسعه</a></li>
+            <li><a href="{% url 'blog:about' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">همکاری با ما</a></li>
+            <li><a href="{% url 'blog:activity_charts' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">داشبورد</a></li>
+            <li><a href="{% url 'blog:call' %}" style="color: #e6e6e6; text-decoration: none; transition: all 0.3s; display: block;">تماس با ما</a></li>
+          </ul>
+        </div>
+        
+        <!-- ستون 4 -->
+        <div class="footer-column">
+          <h3 style="color: #ffeb3b; font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">
+            <i class="fas fa-envelope" style="margin-left: 10px;"></i>
+            خبرنامه
+            <span style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #ffeb3b;"></span>
+          </h3>
+          <p style="color: #a1a1a1; margin-bottom: 20px; line-height: 1.6;">با عضویت در خبرنامه از آخرین بروزرسانی‌ها و تخفیف‌ها مطلع شوید</p>
+          <form style="margin-bottom: 20px;">
+            <input type="email" placeholder="آدرس ایمیل شما" style="padding: 12px 15px; border: none; border-radius: 6px; width: 100%; margin-bottom: 10px; background: #222222; color: #fff;">
+            <button type="submit" style="background: #ffeb3b; color: #000000; border: none; padding: 12px 25px; border-radius: 6px; width: 100%; font-weight: 600; cursor: pointer;">
+              عضویت در خبرنامه
+            </button>
+          </form>
+          
+          <h4 style="color: #ffeb3b; font-size: 16px; margin-bottom: 15px;">شبکه‌های اجتماعی</h4>
+          <div class="social-icons" style="display: flex; gap: 10px;">
+            <a href="https://web.telegram.org/k/" style="background: #222222; color: #ffeb3b; width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://www.instagram.com/#" style="background: #222222; color: #ffeb3b; width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://github.com/MOHAMMAD-NAYAN-07/NAYAN-WHATSAPP-BOT" style="background: #222222; color: #ffeb3b; width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.youtube.com/" style="background: #222222; color: #ffeb3b; width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ردیف سوم: اطلاعات پایینی -->
+      <div class="footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding-top: 30px; border-top: 1px solid #ffeb3b33;">
+        <div class="copyright" style="color: #a1a1a1; font-size: 14px;">
+          <i class="far fa-copyright" style="margin-left: 5px;"></i>
+          ۱۴۰۲ تمام حقوق برای ALFAMOBILE محفوظ است
+        </div>
+        
+        <div class="payment-methods" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="background: #222222; color: #ffeb3b; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px;">
+            <i class="fab fa-cc-visa"></i>
+            <span>ویزا</span>
+          </div>
+          <div style="background: #222222; color: #ffeb3b; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px;">
+            <i class="fab fa-cc-mastercard"></i>
+            <span>مسترکارت</span>
+          </div>
+          <div style="background: #222222; color: #ffeb3b; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px;">
+            <i class="fab fa-cc-paypal"></i>
+            <span>پی‌پال</span>
+          </div>
+          <div style="background: #222222; color: #ffeb3b; padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px;">
+            <i class="fab fa-bitcoin"></i>
+            <span>بیت‌کوین</span>
+          </div>
+        </div>
+        
+        <div class="badges" style="display: flex; gap: 10px;">
+          <div style="background: #ffeb3b; color: #000000; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+            <i class="fas fa-shield-alt" style="margin-left: 5px;"></i>
+            امنیت بالا
+          </div>
+          <div style="background: #ffeb3b; color: #000000; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+            <i class="fas fa-lock" style="margin-left: 5px;"></i>
+            پرداخت امن
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- لینک فونت آیکون‌های Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    /* افکت‌های hover */
+    .software-footer a:hover {
+      color: #ffeb3b !important;
+      padding-right: 8px;
+    }
+    
+    .software-footer .contact-item:hover {
+      transform: translateY(-3px);
+    }
+    
+    .software-footer .contact-item:hover .icon {
+      background: #ffeb3b;
+      color: #000000;
+    }
+    
+    .software-footer form input:hover {
+      box-shadow: 0 0 0 2px #ffeb3b;
+    }
+    
+    .software-footer form button:hover {
+      background: #000000 !important;
+      color: #ffeb3b !important;
+      box-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+    }
+    
+    .software-footer .social-icons a:hover {
+      background: #ffeb3b !important;
+      color: #000000 !important;
+      transform: translateY(-3px);
+    }
+    
+    .software-footer .payment-methods div:hover {
+      background: #ffeb3b !important;
+      color: #000000 !important;
+      transform: translateY(-3px);
+    }
+    
+    .software-footer .badges div:hover {
+      background: #000000 !important;
+      color: #ffeb3b !important;
+      box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+    }
+  </style>

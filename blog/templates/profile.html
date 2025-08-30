@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8">
+    <title>ویرایش پروفایل</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+          @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9; 
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .team-card:hover {
+            transform: scale(1.05);
+        }
+        .yellow-accent {
+            color: #FFD700;
+        }
+        .bg-yellow-accent {
+            background-color: #FFD700;
+        }
+        .border-yellow-accent {
+            border-color: #FFD700;
+        }
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            color: #FFD700;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #FFD700;
+            margin: 15px auto;
+        }
+
+        /* Navbar Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;   
+            text-align: right;
+        }
+
+        .navbar {
+            background-color: #000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #FFD700;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+ 
+
+        .btn-yellow {
+            background-color: #FFD700;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yellow:hover {
+            background-color: #FFC000;
+            transform: translateY(-2px);
+        }
+
+        .logo {
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .account-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 240px;
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+        }
+
+        .account-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .account-header {
+            background-color: #FFD700;
+            padding: 16px;
+            text-align: center;
+            color: #000;
+        }
+
+        .account-item {
+            padding: 12px 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .account-item:hover {
+            background-color: #f1f1f1;
+            color: #000;
+        }
+
+        .account-item i {
+            margin-left: 10px;
+            color: #666;
+        }
+
+        .account-divider {
+            height: 1px;
+            background-color: #f8f7f5;
+            margin: 8px 0;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #search{
+            width: 200px;
+            border-radius: 30px;
+        }
+        .search{
+            border-radius: 30px;
+        }
+        /* General Styles */
+        body {
+            background-color: #f0f8ff; /* Light Blue Background */
+            font-family: Arial, sans-serif;
+            color: #333;
+            direction: rtl; /* Right-to-left for Persian */
+            margin: 0; /* Remove default body margins */
+        }
+
+
+        /* Main Content Styles */
+        .container {
+            margin-top: 80px; /* Account for fixed navbar */
+            margin-bottom: 50px;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Panel Styles */
+        .panel {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .panel-default > .panel-heading {
+            background-color: #fff;
+            color: #4682b4; /* Steel Blue */
+            border-radius: 15px 15px 0 0;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .panel-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .panel-body {
+            padding: 30px;
+        }
+
+        /* Profile Avatar */
+        .profile-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form Styles */
+        .form-horizontal .form-group {
+            margin-right: 0;
+            margin-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            text-align: right;
+            color: #555;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.075);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            padding: 10px 15px;
+            font-size: 1.1em;
+        }
+
+        .form-control:focus {
+            border-color: #1e90ff; /* Dodger Blue */
+            outline: 0;
+            box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
+        }
+
+        /* Button Styles */
+        .btn {
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+            padding: 12px 25px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: #1e90ff; /* Dodger Blue */
+            border-color: #1e90ff;
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(30, 144, 255, 0.5);
+        }
+
+        .btn-primary:hover {
+            background-color: #4682b4; /* Steel Blue */
+            border-color: #4682b4;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-default {
+            background-color: #f8f8f8;
+            border-color: #ccc;
+            color: #555;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-default:hover {
+            background-color: #eee;
+            border-color: #bbb;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .col-sm-10 {
+                margin-top: 15px;
+            }
+
+        }
+
+        #scrollToTopButton {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 12px 18px;
+            background-color: rgba(30, 144, 255, 0.8); /* Dodger Blue with Transparency */
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            display: none;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #scrollToTopButton:hover {
+            background-color: #4682b4; /* Steel Blue */
+            transform: scale(1.1);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Footer Styles */
+
+
+        /* Centering the Main Content */
+        .main-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px - 150px); /* Subtract navbar and footer height */
+        }
+
+        .main-content {
+            width: 80%; /* Adjust as needed */
+            max-width: 1200px; /* Maximum width */
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9; 
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .team-card:hover {
+            transform: scale(1.05);
+        }
+        .yellow-accent {
+            color: #FFD700;
+        }
+        .bg-yellow-accent {
+            background-color: #FFD700;
+        }
+        .border-yellow-accent {
+            border-color: #FFD700;
+        }
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            color: #FFD700;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #FFD700;
+            margin: 15px auto;
+        }
+
+
+        body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+.panel {
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 235, 59, 0.3);
+    background-color: #fff;
+    margin-bottom: 20px;
+    border: none;
+}
+
+.panel-heading {
+    background-color: #FFEB3B;
+    color: #000;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 15px;
+}
+
+.panel-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #FFEB3B;
+    background-color: #fffdf0;
+    color: #000;
+}
+
+.form-control:focus {
+    border-color: #FFEB3B;
+    box-shadow: 0 0 5px #FFEB3B;
+}
+
+.btn-primary {
+    background-color: #FFEB3B;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #fdd835;
+}
+
+.btn-default {
+    background-color: transparent;
+    color: #FFEB3B;
+    border: 1px solid #FFEB3B;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-default:hover {
+    background-color: #FFEB3B;
+    color: #000;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #FFEB3B;
+    box-shadow: 0 0 10px #FFEB3B;
+}
+
+.panel-body h4 {
+    color: #FFEB3B;
+}
+   
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .main-content-wrapper {
+        padding: 30px 0;
+    }
+    
+    .container.bootstrap-snippets {
+        max-width: 1000px;
+        margin: 0 auto;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        overflow: hidden;
+        background: white;
+    }
+    
+    /* Profile Avatar */
+    .profile-avatar {
+        width: 150px;
+        height: 150px;
+        border: 5px solid #ffc107;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+    
+    .profile-avatar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Panel Styling */
+    .panel {
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    
+    .panel-default > .panel-heading {
+        background: linear-gradient(135deg, #ffc107 0%, #ffab00 100%);
+        color: #212529;
+        border: none;
+        font-weight: 600;
+        font-size: 18px;
+        padding: 15px 20px;
+        position: relative;
+    }
+    
+    .panel-default > .panel-heading:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #212529 0%, transparent 100%);
+    }
+    
+    .panel-body {
+        padding: 25px;
+    }
+    
+    /* Form Elements */
+    .form-horizontal .control-label {
+        text-align: right;
+        padding-top: 10px;
+        font-weight: 500;
+        color: #495057;
+        position: relative;
+    }
+    
+    .form-horizontal .control-label:before {
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        left: -25px;
+        top: 10px;
+        color: #ffc107;
+    }
+    
+    .form-group:nth-child(1) .control-label:before { content: "\f007"; } /* user */
+    .form-group:nth-child(2) .control-label:before { content: "\f095"; } /* phone */
+    .form-group:nth-child(3) .control-label:before { content: "\f2bb"; } /* id-card */
+    .form-group:nth-child(4) .control-label:before { content: "\f2b9"; } /* address-card */
+    .form-group:nth-child(5) .control-label:before { content: "\f292"; } /* barcode */
+    .form-group:nth-child(6) .control-label:before { content: "\f3c5"; } /* map-marker-alt */
+    .form-group:nth-child(7) .control-label:before { content: "\f0e0"; } /* envelope */
+    
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        height: 45px;
+        box-shadow: none;
+        transition: all 0.3s;
+        padding-left: 15px;
+    }
+    
+    .form-control:focus {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    }
+    
+    /* Buttons */
+    .btn-primary {
+        background: linear-gradient(135deg, #ffc107 0%, #ffab00 100%);
+        border: none;
+        color: #212529;
+        font-weight: 600;
+        padding: 10px 25px;
+        border-radius: 8px;
+        transition: all 0.3s;
+        box-shadow: 0 4px 10px rgba(255, 193, 7, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 193, 7, 0.4);
+        background: linear-gradient(135deg, #ffab00 0%, #ffc107 100%);
+    }
+    
+    .btn-default {
+        background: white;
+        border: 2px solid #e9ecef;
+        color: #495057;
+        font-weight: 600;
+        padding: 10px 25px;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .btn-default:hover {
+        background: #f8f9fa;
+        border-color: #dee2e6;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .form-horizontal .control-label {
+            text-align: left;
+            padding-top: 0;
+            margin-bottom: 5px;
+        }
+        
+        .form-horizontal .control-label:before {
+            position: static;
+            margin-right: 8px;
+        }
+    }
+    
+    /* Base Styles */
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .main-content-wrapper {
+        padding: 30px 0;
+    }
+    
+    .container.bootstrap-snippets {
+        max-width: 1000px;
+        margin: 0 auto;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        overflow: hidden;
+        background: white;
+    }
+    
+    /* Profile Avatar Section - Centered with Flexbox */
+    .panel-body.text-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .panel-body.text-center::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,193,7,0.1) 0%, rgba(255,193,7,0) 70%);
+        z-index: 0;
+    }
+    
+    .profile-avatar {
+        width: 180px;
+        height: 180px;
+        border: 5px solid #ffc107;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        transition: all 0.4s ease;
+        margin-bottom: 20px;
+        z-index: 1;
+        object-fit: cover;
+        background-color: #f8f9fa;
+    }
+    
+    .profile-avatar:hover {
+        transform: scale(1.08) rotate(5deg);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    
+    /* Add a modern camera icon overlay */
+    .profile-avatar-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .profile-avatar-container::after {
+        content: "\f030";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(255, 193, 7, 0.9);
+        color: #212529;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        z-index: 2;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .profile-avatar-container:hover::after {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    
+    /* Rest of your existing CSS... */
+    .panel {
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+    
+    .panel-default > .panel-heading {
+        background: linear-gradient(135deg, #ffc107 0%, #ffab00 100%);
+        color: #212529;
+        border: none;
+        font-weight: 600;
+        font-size: 18px;
+        padding: 15px 20px;
+        position: relative;
+    }
+
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+       
+    </style>
+</head>
+<body>
+
+    <nav class="navbar flex items-center justify-between px-6 py-4 sticky top-0 z-50">
+        <!-- لوگو -->
+        <div class="logo text-2xl">
+            <span class="text-yellow-400">آلفا</span>
+            <span class="text-white">موبایل</span>
+        </div>
+
+        <!-- منوی اصلی -->
+        <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+            <a href="{% url 'blog:home' %}" class="nav-item">
+                <i class="fas fa-home ml-2"></i>
+                <span>خانه</span>
+            </a>
+            <a href="{% url 'blog:viewCart' %}" class="nav-item">
+                <i class="fas fa-shopping-cart ml-2"></i>
+                <span>سبد خرید</span>
+            </a>
+            <a href="{% url 'blog:showProduc' %}" class="nav-item">
+                <i class="fas fa-store ml-2"></i>
+                <span>مرکز خرید</span>
+            </a>
+            <a href="{% url 'blog:chat' %}" class="nav-item">
+                <i class="fas fa-robot ml-2"></i>
+                <span>چت بات</span>
+            </a>
+            <a href="{% url 'blog:call' %}" class="nav-item">
+                <i class="fas fa-phone-alt ml-2"></i>
+                <span>تماس با ما</span>
+            </a>
+            <a href="{% url 'blog:about' %}" class="nav-item">
+                <i class="fas fa-info-circle ml-2"></i>
+                <span>درباره ما</span>
+            </a>
+
+            <div class="relative">
+                <div class="search">
+                <form action="{% url 'blog:searchView' %}" method="get" role="search" class="flex items-center">
+                    <input type="text" name="q" placeholder="جستجو..." id="search"
+                           class="bg-gray-800 text-white placeholder-gray-400 rounded-r-lg py-2 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent w-48 md:w-64 transition-all duration-300">
+                    <button type="submit" class="bg-yellow-500 text-black rounded-l-lg p-2 hover:bg-yellow-400 transition-colors duration-300 absolute left-0">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <a href="{% url 'blog:recommended_products' %}">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="relative md:hidden">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none" id="searchMobileBtn">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <button class="text-white hover:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="cart-count">3</span>
+                    </button>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'blog:profile' %}">
+            <div class="relative">
+                <div class="user-avatar hover:bg-yellow-300" id="userAvatar">
+                    <span>P</span>
+                </div>
+            </div>
+        </a>
+
+        <div class="account-divider my-2"></div>
+        <a href="{% url 'blog:login' %}" class="block py-2 px-4 hover:bg-gray-800 rounded" style="color: white;">
+            <i class="fas fa-user ml-2" style="color: white;"></i>
+            <span>ورود/ثبت‌نام</span>
+        </a>
+    </nav>
+
+<div class="main-content-wrapper">
+    <div class="main-content">
+        <div class="container bootstrap snippets bootdeys">
+            <div class="row">
+                <div class="col-xs-12 col-sm-9">
+                    <form class="form-horizontal" method="post">
+                        {% csrf_token %}
+                        <div class="panel panel-default">
+                            <div class="panel-body text-center">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar6.png" class="img-circle profile-avatar" alt="تصویر پروفایل">
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">اطلاعات کاربر</h4>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group">
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">نام کاربری</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ user_form.username.value }}" name='username' class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">شماره تلفن</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ user_form.phone.value }}" name="phone" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">اطلاعات تماس</h4>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">نام</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ profile_form.first_name.value }}" name="first_name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">نام خانوادگی</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ profile_form.last_name.value }}" name="last_name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">کد ملی</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ profile_form.nalCode.value }}" name="nalCode" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">کد پستی</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ profile_form.postCode.value }}" name="postCode" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">آدرس</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" value="{{ profile_form.address.value }}" name="address" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">ایمیل</label>
+                                    <div class="col-sm-10">
+                                        <input type="email" value="{{ profile_form.email.value }}" name="email" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <div class="form-group">
+                                    <div class="col-sm-10 col-sm-offset-2">
+                                        <button type="submit" class="btn btn-primary">ارسال</button>
+                                        <button type="reset" class="btn btn-default">انصراف</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scrollToTopButton" title="برو بالا">↑</button>
+
+
+<div dir="rtl">
+    {% include 'footer.html' %}
+    </div>
+<!-- Bootstrap JS and Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Add a fade-in effect for each panel when the page loads
+        const panels = document.querySelectorAll('.panel-default');
+
+
+        // Add hover effects to buttons
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'scale(1.05)';
+                button.style.boxShadow = '0 5px 10px rgba(0, 0, 0, 0.2)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+                button.style.boxShadow = '0 2px 5px rgba(0, 0, 0, 0.05)';
+            });
+        });
+
+        // Add a glow effect on form inputs
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.boxShadow = '0 0 5px rgba(30, 144, 255, 0.5)';
+                input.style.border = '1px solid #1e90ff';
+            });
+            input.addEventListener('blur', () => {
+                input.style.boxShadow = 'inset 0 1px 1px rgba(0, 0, 0, 0.075)';
+                input.style.border = '1px solid #ccc';
+            });
+        });
+
+        // Add a smooth scroll to top button
+        const scrollToTopButton = document.getElementById('scrollToTopButton');
+
+        window.addEventListener('scroll', () => {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                scrollToTopButton.style.display = 'block';
+            } else {
+                scrollToTopButton.style.display = 'none';
+            }
+        });
+
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

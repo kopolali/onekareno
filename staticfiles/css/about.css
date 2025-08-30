@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f9f9f9; 
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .team-card:hover {
+            transform: scale(1.05);
+        }
+        .yellow-accent {
+            color: #FFD700;
+        }
+        .bg-yellow-accent {
+            background-color: #FFD700;
+        }
+        .border-yellow-accent {
+            border-color: #FFD700;
+        }
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            color: #FFD700;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #FFD700;
+            margin: 15px auto;
+        }
+
+        /* Navbar Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f9fa;   
+            text-align: right;
+        }
+
+        .navbar {
+            background-color: #000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: 100px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #FFD700;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+ 
+
+        .btn-yellow {
+            background-color: #FFD700;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yellow:hover {
+            background-color: #FFC000;
+            transform: translateY(-2px);
+        }
+
+        .logo {
+            font-weight: 700;
+            color: #FFD700;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background-color: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .account-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 240px;
+            overflow: hidden;
+            display: none;
+            z-index: 1000;
+        }
+
+        .account-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .account-header {
+            background-color: #FFD700;
+            padding: 16px;
+            text-align: center;
+            color: #000;
+        }
+
+        .account-item {
+            padding: 12px 16px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .account-item:hover {
+            background-color: #f1f1f1;
+            color: #000;
+        }
+
+        .account-item i {
+            margin-left: 10px;
+            color: #666;
+        }
+
+        .account-divider {
+            height: 1px;
+            background-color: #f8f7f5;
+            margin: 8px 0;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #search{
+            width: 200px;
+            border-radius: 30px;
+        }
+        .search{
+            border-radius: 30px;
+        }
+
+
+
+
+
+
+        /* استایل‌های پایه نوبار */
+
+/* استایل‌های دسکتاپ */
+@media (min-width: 768px) {
+    .navbar {
+        flex-wrap: nowrap;
+        height: 80px;
+    }
+    
+    .mobile-menu-btn {
+        display: none;
+    }
+    
+    .nav-items {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        max-height: none;
+        width: auto;
+        order: 2;
+    }
+    
+    .nav-item {
+        padding: 0 1rem;
+        border-bottom: none;
+    }
+    
+    .nav-icons {
+        order: 3;
+        margin-right: auto;
+    }
+    
+    .logo {
+        order: 1;
+    }
+    
+    .search-mobile {
+        display: none !important;
+    }
+}
+
+/* استایل‌های موبایل */
+@media (max-width: 300px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-items {
+        display: none;
+    }
+    
+}
+  /* نمایش همه اجزا در موبایل */
+  .logo, .nav-icons, .menu-toggle {
+    display: flex;
+    z-index: 1001;
+  }
